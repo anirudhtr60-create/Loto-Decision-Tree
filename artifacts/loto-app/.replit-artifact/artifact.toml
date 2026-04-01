@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "LOTO Decision Tree"
+version = "1.0.0"
+id = "artifacts/loto-app"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22896
+
+[services.development]
+run = "pnpm --filter @workspace/loto-app run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/loto-app", "run", "build" ]
+publicDir = "artifacts/loto-app/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22896"
+BASE_PATH = "/"
