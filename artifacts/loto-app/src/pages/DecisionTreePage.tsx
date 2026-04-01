@@ -1,14 +1,13 @@
 import { useState } from "react";
 import { decisionTree, isDecisionResult, startNodeId } from "../data/decisionTree";
-import type { HistoryEntry } from "../types/loto";
-import type { DecisionResult } from "../types/loto";
+import type { HistoryEntry, DecisionResult } from "../types/loto";
 import { QuestionCard } from "../components/QuestionCard";
 import { ResultPanel } from "../components/ResultPanel";
 
 export function DecisionTreePage() {
   const [currentNodeId, setCurrentNodeId] = useState<string>(startNodeId);
   const [history, setHistory] = useState<Array<{ nodeId: string; answer: "yes" | "no" }>>([]);
-  const [result, setResult] = useState<DecisionResult | null>(null);
+  const [result, setResult] = useState<{ data: DecisionResult; nodeId: string } | null>(null);
 
   const currentNode = decisionTree[currentNodeId];
 
@@ -30,7 +29,7 @@ export function DecisionTreePage() {
     setHistory((prev) => [...prev, { nodeId: currentNodeId, answer }]);
 
     if (isDecisionResult(nextNode)) {
-      setResult(nextNode);
+      setResult({ data: nextNode, nodeId: nextId });
     } else {
       setCurrentNodeId(nextId);
     }
@@ -58,7 +57,8 @@ export function DecisionTreePage() {
   if (result) {
     return (
       <ResultPanel
-        result={result}
+        result={result.data}
+        resultNodeId={result.nodeId}
         history={historyEntries}
         onRestart={handleRestart}
       />
