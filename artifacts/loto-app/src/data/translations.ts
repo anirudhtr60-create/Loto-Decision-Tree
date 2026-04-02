@@ -23,6 +23,12 @@ export const translations = {
     referenceTitle: "Mode Reference Guide",
     referenceSubtitle: "Tap any mode to expand details, requirements, and examples.",
     langToggle: "हिंदी",
+    activityTitle: "What activity will you be performing?",
+    activitySubtitle: "Describe your task before we guide you through the safety assessment.",
+    activityPlaceholder: "e.g. Replacing conveyor belt, cleaning machine parts, electrical panel maintenance…",
+    activityStart: "Start Assessment",
+    activityLabel: "Activity",
+    activityChangeLink: "Change activity",
   },
   hi: {
     appTitle: "LOTO निर्णय वृक्ष",
@@ -46,6 +52,12 @@ export const translations = {
     referenceTitle: "मोड संदर्भ मार्गदर्शिका",
     referenceSubtitle: "विवरण, आवश्यकताएं और उदाहरण देखने के लिए किसी मोड पर टैप करें।",
     langToggle: "English",
+    activityTitle: "आप कौन सी गतिविधि करेंगे?",
+    activitySubtitle: "सुरक्षा मूल्यांकन शुरू करने से पहले अपना कार्य बताएं।",
+    activityPlaceholder: "उदा. कन्वेयर बेल्ट बदलना, मशीन के पुर्जे साफ करना, बिजली पैनल रखरखाव…",
+    activityStart: "मूल्यांकन शुरू करें",
+    activityLabel: "गतिविधि",
+    activityChangeLink: "गतिविधि बदलें",
   },
 };
 

@@ -8,6 +8,7 @@ interface ResultPanelProps {
   result: DecisionResult;
   resultNodeId: string;
   history: HistoryEntry[];
+  activity: string;
   onRestart: () => void;
 }
 
@@ -20,7 +21,7 @@ const iconMap = {
   ClipboardList,
 };
 
-export function ResultPanel({ result, resultNodeId, history, onRestart }: ResultPanelProps) {
+export function ResultPanel({ result, resultNodeId, history, activity, onRestart }: ResultPanelProps) {
   const { lang } = useLanguage();
   const t = translations[lang];
 
@@ -44,6 +45,15 @@ export function ResultPanel({ result, resultNodeId, history, onRestart }: Result
 
   return (
     <div className="space-y-6" data-testid="result-panel">
+      {/* Activity banner */}
+      <div className="flex items-start gap-2.5 bg-primary/5 border border-primary/20 rounded-xl px-4 py-3">
+        <ClipboardList className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+        <div>
+          <span className="text-xs font-semibold text-primary uppercase tracking-wide">{t.activityLabel}</span>
+          <p className="text-sm text-foreground/80 mt-0.5 leading-snug break-words">{activity}</p>
+        </div>
+      </div>
+
       <div className={`rounded-2xl border-2 p-6 ${modeBase.bgColor} ${modeBase.borderColor}`}>
         <div className="flex items-center gap-3 mb-4">
           <div className="p-3 rounded-xl bg-white/60 dark:bg-black/20 shadow-sm">

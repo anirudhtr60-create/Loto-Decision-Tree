@@ -3,8 +3,10 @@ import { decisionTree, isDecisionResult, startNodeId } from "../data/decisionTre
 import type { HistoryEntry, DecisionResult } from "../types/loto";
 import { QuestionCard } from "../components/QuestionCard";
 import { ResultPanel } from "../components/ResultPanel";
+import { ActivityInput } from "../components/ActivityInput";
 
 export function DecisionTreePage() {
+  const [activity, setActivity] = useState<string | null>(null);
   const [currentNodeId, setCurrentNodeId] = useState<string>(startNodeId);
   const [history, setHistory] = useState<Array<{ nodeId: string; answer: "yes" | "no" }>>([]);
   const [result, setResult] = useState<{ data: DecisionResult; nodeId: string } | null>(null);
@@ -19,6 +21,10 @@ export function DecisionTreePage() {
       answer: h.answer,
     };
   });
+
+  const handleStart = (enteredActivity: string) => {
+    setActivity(enteredActivity);
+  };
 
   const handleAnswer = (answer: "yes" | "no") => {
     if (!currentNode || isDecisionResult(currentNode)) return;
@@ -49,10 +55,15 @@ export function DecisionTreePage() {
     setCurrentNodeId(startNodeId);
     setHistory([]);
     setResult(null);
+    setActivity(null);
   };
 
   const stepNumber = history.length + 1;
   const estimatedTotal = 6;
+
+  if (!activity) {
+    return <ActivityInput onStart={handleStart} />;
+  }
 
   if (result) {
     return (
@@ -60,6 +71,7 @@ export function DecisionTreePage() {
         result={result.data}
         resultNodeId={result.nodeId}
         history={historyEntries}
+        activity={activity}
         onRestart={handleRestart}
       />
     );
@@ -72,9 +84,11 @@ export function DecisionTreePage() {
       node={currentNode}
       stepNumber={stepNumber}
       totalSteps={estimatedTotal}
+      activity={activity}
       onAnswer={handleAnswer}
       onBack={handleBack}
       canGoBack={history.length > 0}
+      onChangeActivity={() => setActivity(null)}
     />
   );
 }

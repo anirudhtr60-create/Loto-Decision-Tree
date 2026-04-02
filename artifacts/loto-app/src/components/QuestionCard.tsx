@@ -1,4 +1,4 @@
-import { ChevronLeft, HelpCircle } from "lucide-react";
+import { ChevronLeft, HelpCircle, ClipboardList } from "lucide-react";
 import type { DecisionNode } from "../types/loto";
 import { ProgressBar } from "./ProgressBar";
 import { useLanguage } from "../context/LanguageContext";
@@ -8,12 +8,14 @@ interface QuestionCardProps {
   node: DecisionNode;
   stepNumber: number;
   totalSteps: number;
+  activity: string;
   onAnswer: (answer: "yes" | "no") => void;
   onBack: () => void;
   canGoBack: boolean;
+  onChangeActivity: () => void;
 }
 
-export function QuestionCard({ node, stepNumber, totalSteps, onAnswer, onBack, canGoBack }: QuestionCardProps) {
+export function QuestionCard({ node, stepNumber, totalSteps, activity, onAnswer, onBack, canGoBack, onChangeActivity }: QuestionCardProps) {
   const { lang } = useLanguage();
   const t = translations[lang];
   const tNode = decisionTreeTranslations[lang][node.id as keyof typeof decisionTreeTranslations.en];
@@ -23,6 +25,21 @@ export function QuestionCard({ node, stepNumber, totalSteps, onAnswer, onBack, c
 
   return (
     <div className="space-y-5" data-testid="question-card">
+      {/* Activity banner */}
+      <div className="flex items-start gap-2.5 bg-primary/5 border border-primary/20 rounded-xl px-4 py-3">
+        <ClipboardList className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+        <div className="flex-1 min-w-0">
+          <span className="text-xs font-semibold text-primary uppercase tracking-wide">{t.activityLabel}</span>
+          <p className="text-sm text-foreground/80 mt-0.5 leading-snug break-words">{activity}</p>
+        </div>
+        <button
+          onClick={onChangeActivity}
+          className="text-xs text-muted-foreground hover:text-primary transition-colors shrink-0 mt-0.5"
+        >
+          {t.activityChangeLink}
+        </button>
+      </div>
+
       <ProgressBar current={stepNumber} total={totalSteps} />
 
       <div className="bg-card border rounded-2xl p-6 shadow-sm">
