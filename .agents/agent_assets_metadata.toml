@@ -6,3 +6,9 @@ id = "RgdYgvi7fNH_k58-SQf5W"
 uri = "file://loto-app-source.zip"
 type = "unspecified"
 title = "LOTO Decision Tree — Source Code"
+
+[[outputs]]
+id = "2nTuoC_tB-jNvzesvKC3q"
+uri = "file://loto-app-source.tar.gz"
+type = "unspecified"
+title = "LOTO Decision Tree — Source Code (.tar.gz)"
