@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "RgdYgvi7fNH_k58-SQf5W"
+uri = "file://loto-app-source.zip"
+type = "unspecified"
+title = "LOTO Decision Tree — Source Code"
